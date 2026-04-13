@@ -1,6 +1,6 @@
 {
     "Title": "Campus Life on the West Side",
-    "Credits": "Created by Adam Smith (amsmith@ucsc.edu).",
+    "Credits": "Created by Adam Smith (amsmith@ucsc.edu). Edited by Jade Gardner (jahgardn@ucsc.edu)",
     "InitialLocation": "Kresge",
     "Locations": {
         "Kresge": {
@@ -52,7 +52,25 @@
             ]
         },
         "Beyond": {
-            "Body": "Grass, don't forget to check for ticks!"
+            "Body": "Grass, don't forget to check for ticks!",
+            "Choices":[
+                {
+                    "Target": "Cardiac Hill",
+                    "Text": "Trek Home"
+                }
+            ]
+        },
+        "Cardiac Hill": {
+            "Body": "Time to climb cardiac hill to get to the dorms!",
+            "Choices":[
+                {
+                    "Target": "Jade's Dorm",
+                    "Text": "Climb up"
+                }
+            ]
+        },
+        "Jade's Dorm": {
+            "Body": "Home Sweet Home. Time to take a nap!"
         }
     }
 }
