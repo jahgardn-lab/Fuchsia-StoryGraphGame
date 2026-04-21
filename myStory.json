@@ -1,76 +1,190 @@
 {
-    "Title": "Campus Life on the West Side",
-    "Credits": "Created by Adam Smith (amsmith@ucsc.edu). Edited by Jade Gardner (jahgardn@ucsc.edu)",
-    "InitialLocation": "Kresge",
+    "Title": "Fuchsia",
+    "Credits": "Story by Jade Gardner (jahgardn@ucsc.edu). Engine created by Adam Smith (amsmith@ucsc.edu).",
+    "InitialLocation": "Exposition",
     "Locations": {
-        "Kresge": {
-            "Body": "This is Kresge College, lots of nice trees.",
+        "Exposition": {
+            "Body": "Where am I? Some kind of house? I feel like I need to go inside. Like there's something here for me. Inside I find a bedroom and a parlor. There's a woman in the parlor, she looks oddly familiar. She tells me there's something for me to find here. The bedroom calls to me, what secrets does it hold?",
             "Choices": [
                 {
-                    "Text": "South",
-                    "Target": "Porter"
+                    "Text": "Continue",
+                    "Target": "Bedroom"
                 }
             ]
         },
-        "Porter": {
-            "Body": "This is Porter College, the trees are nice here too.",
+        "Bedroom": {
+	        "Body": "A bedroom. It's quaint. There is a bed, a vanity, a wardrobe, and a bookshelf. I suppose this is where I should explore. I hear humming behind the door leading out. Where should I go?",
             "Choices": [
                 {
-                    "Text": "North",
-                    "Target": "Kresge"
+                    "Text": "Parlor",
+                    "Target": "Woman"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Rachel Carson"
-                }
-            ]
-        },
-        "Rachel Carson": {
-            "Body": "Rachel Carson College, more sun and fewer trees.",
-            "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Porter"
+	                "Visited": false,
+                    "Text": "Bed",
+                    "Target": "Bed"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Oakes"
-                }
-            ]
-        },
-        "Oakes": {
-            "Body": "Oakes College, even the buildings have tree bark on them.",
-            "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Rachel Carson"
+	                "Visited": false,
+                    "Text": "Vanity",
+                    "Target": "Vanity"
                 },
                 {
-                    "Text": "South",
-                    "Target": "Beyond"
+	                "Visited": false,
+                    "Text": "Wardrobe",
+                    "Target": "Wardrobe"
+                },
+                {
+                    "Text": "Bookshelf",
+                    "Target": "Bookshelf"
                 }
             ]
         },
-        "Beyond": {
-            "Body": "Grass, don't forget to check for ticks!",
+        "Woman": {
+            "Body": "The parlor has a fireplace with a rocking chair next to it. A woman sits in it, humming. Her face is familiar but I can’t place it. She invites me to ask any questions I have.",
+            "Choices": [
+                {
+                    "Text": "Is the bed yours? Who else sleeps there?",
+                    "Target": "Bed Quote"
+                },
+                {
+                    "Text": "Who are the people in the photo on the vanity?",
+                    "Target": "Vanity Quote"
+                },
+                {
+                    "Text": "Does the dress belong to whoever else lives here?",
+                    "Target": "Wardrobe Quote"
+                },
+    	        {
+	                "Visible": false,
+                    "Visited": false,
+                    "Text": "It looks like there's something missing from the bookshelf, what is it?",
+                    "Target": "Bookshelf Quote"
+                },
+                {
+                    "Text": "Back",
+                    "Target": "Bedroom"
+                }
+            ]
+        },
+        "Bed": {
+            "Body": "This bed looks like it's for two. There's a lovely canopy and a matching bed skirt. Whoever sleeps here must have wonderful dreams.",
+            "Choices": [
+                {
+                    "Text": "Under Bed",
+                    "Target": "Under Bed"
+                },
+                {
+                    "Text": "Back",
+                    "Target": "Bedroom"
+                }
+            ]
+        },
+        "Vanity": {
+            "Body": "There's a photo with two women but the faces are foggy. I wonder who they are? One of them looks almost like me. There's also a drawer with a delicate little handle.",
             "Choices":[
                 {
-                    "Target": "Cardiac Hill",
-                    "Text": "Trek Home"
-                }
+                    "Text": "Drawer",
+                    "Target": "Lipstick"
+                },
+                {
+                    "Text": "Back",
+                    "Target": "Bedroom"
+                }  
             ]
         },
-        "Cardiac Hill": {
-            "Body": "Time to climb cardiac hill to get to the dorms!",
+        "Wardrobe": {
+            "Body": "Most dresses are similar to the style of the rest of the room and match the creamy dream-like colors. They almost look like something I would wear. One dress stands out, however. The color is a bright fuchsia.",
             "Choices":[
                 {
-                    "Target": "Jade's Dorm",
-                    "Text": "Climb up"
+                    "Text": "Dresses",
+                    "Target": "Dresses"
+                },
+                {
+                    "Text": "Back",
+                    "Target": "Bedroom"
                 }
             ]
         },
-        "Jade's Dorm": {
-            "Body": "Home Sweet Home. Time to take a nap!"
+        "Bookshelf": {
+            "Body":"The bookshelf contains many books. I notice a book by Dickinson, one of my favorite authors. I notice it looks like there's something missing on one of the shelves.",
+            "Choices":[
+                {
+                    "Visible": false,
+                    "Text": "Put in the missing piece",
+                    "Target": "End"
+                },
+                {
+                    "Text": "Back",
+                    "Target": "Bedroom"
+                }
+            ]
+        },
+        "Dresses": {
+            "Body": "I inspect the bright pink dress. It seems to be a different size from the rest. Whoever it belongs to must be very beautiful.",
+            "Choices": [
+                {
+                    "Text": "Back",
+                    "Target": "Bedroom"
+                }
+            ]
+        },
+        "Under Bed": {
+            "Body": "I lift up the bed skirt. There are boxes of letters. I go to read them. I keep seeing the word Fuchsia.",
+            "Choices": [
+                {
+                    "Text": "Back",
+                    "Target": "Bedroom"
+                }
+            ]
+        },
+        "Lipstick": {
+            "Body": "In the drawer I find two different shades of lipstick. A neutral color and a bright fuchsia.",
+            "Choices": [
+                {
+                    "Text": "Back",
+                    "Target": "Bedroom"
+                }
+            ]
+        },
+        "Bed Quote": {
+            "Body": "It is my bed and I do share. You can read about my dream in the letters underneath the bed.",
+            "Choices": [
+                {
+                    "Text": "Back",
+                    "Target": "Woman"
+                }
+            ]
+        },
+        "Vanity Quote": {
+            "Body": "You can find her lipstick in the drawer. It's my favorite shade.",
+            "Choices": [
+                {
+                    "Text": "Back",
+                    "Target": "Woman"
+                }
+            ]
+        },
+        "Wardrobe Quote": {
+            "Body": "Indeed, it does. You are close to finding her.",
+            "Choices": [
+                {
+                    "Text": "Back",
+                    "Target": "Woman"
+                }
+            ]
+        },
+        "Bookshelf Quote": {
+            "Body": "Here. Take this. It will fit in that spot you saw, follow the path and you'll find your Fuchsia. She hands me a book.",
+            "Choices": [
+                {
+                    "Text": "Back",
+                    "Target": "Woman"
+                }
+            ]
+        },
+        "End": {
+            "Body": "The bookshelf slides away, revealing a hallway. I walk through it. On the other side I enter a room. Inside holds a painting of two women embracing. I realize they are the same women from the vanity photo. Looking more clearly one still looks very similar to me and the other looks just like my best friend. Below there is an inscription. 'You are in love with her'"
         }
     }
 }

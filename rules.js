@@ -13,10 +13,20 @@ class Location extends Scene {
     create(key) {
         let locationData = this.engine.storyData.Locations[key];
         this.engine.show(locationData["Body"]); 
-        
+
         if("Choices" in locationData) {
             for(let choice of locationData["Choices"]) { 
-                this.engine.addChoice(choice["Text"], choice); 
+                if(choice.Visible != false && this.engine.keyCount < 3){
+                    this.engine.addChoice(choice["Text"], choice);  
+                }
+                else if(this.engine.keyCount == 3){
+                    if(choice.Target != "End"){
+                        this.engine.addChoice(choice["Text"], choice); 
+                    }
+                }
+                else if(this.engine.keyCount >= 4){
+                    this.engine.addChoice(choice["Text"], choice); 
+                }
             }
         } else {
             this.engine.addChoice("The end.")
@@ -25,6 +35,14 @@ class Location extends Scene {
 
     handleChoice(choice) {
         if(choice) {
+            if(choice.Visited == false){
+                choice.Visited = true;
+                this.engine.keyCount++;
+                console.log(this.engine.keyCount);
+            }
+            /*if(choice == "Bookshelf Quote"){
+                this.engine.bookshelfOpen = true;
+            }*/
             this.engine.show("&gt; "+choice.Text);
             this.engine.gotoScene(Location, choice.Target);
         } else {

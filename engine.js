@@ -13,6 +13,9 @@ class Engine {
         this.output = document.body.appendChild(document.createElement("div"));
         this.actionsContainer = document.body.appendChild(document.createElement("div"));
 
+        this.keyCount = 0;
+        this.bookshelfOpen = false;
+
         fetch(storyDataUrl).then(
             (response) => response.json()
         ).then(
